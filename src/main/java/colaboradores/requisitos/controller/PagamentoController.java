@@ -48,14 +48,14 @@ public class PagamentoController {
 
     @PostMapping("/producao")
     @Operation(summary = "Cadastra uma Produção", description = "Cadastra uma Produção com uma Matricula de Colaborador")
-    public ResponseEntity<Producao> postProducao (Producao producao){
+    public ResponseEntity<Producao> postProducao (@RequestBody Producao producao){
 
         return ResponseEntity.ok(pagamentoService.postProducao(producao));
     }
 
     @PostMapping("/comissao")
     @Operation(summary = "Cadastra uma Comissão", description = "Cadastra uma Comissão com uma Matricula de Colaborador")
-    public ResponseEntity<Comissao> postCommissao (Comissao comissao){
+    public ResponseEntity<Comissao> postCommissao (@RequestBody Comissao comissao){
 
 
         return ResponseEntity.ok(pagamentoService.postComissao(comissao));

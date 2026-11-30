@@ -39,7 +39,7 @@ public class ColaboradorController {
 
     @PostMapping("/cadastro")
     @Operation(summary = "Cadastra Colaborador", description = "Cadastra os Dados de Colaborador")
-    public ResponseEntity<Colaborador> cadastroColaborador (Colaborador colaborador){
+    public ResponseEntity<Colaborador> cadastroColaborador (@RequestBody Colaborador colaborador){
 
         return ResponseEntity.ok(colaboradorService.cadastroColaborador(colaborador));
     }

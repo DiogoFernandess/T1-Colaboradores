@@ -52,10 +52,10 @@ public class ColaboradorService {
         try {
             boolean exite = verifyMatriculaExist(matricula);
             if (exite) {
-                throw new ConflictException("Email já cadastrado" + matricula);
+                throw new ConflictException("Matricula já cadastrada" + matricula);
             }
         } catch (ConflictException e){
-            throw new ConflictException("Email já cadastrado" + e.getCause());
+            throw new ConflictException("Matricula já cadastrada" + e.getCause());
         }
     }
 
@@ -63,10 +63,10 @@ public class ColaboradorService {
         try {
             boolean exite = verifyMatriculaExist(matricula);
             if (!exite){
-                throw new ConflictException("Email não cadastrado" + matricula);
+                throw new ConflictException("Matricula não cadastrada" + matricula);
             }
         } catch (ConflictException e){
-            throw new ConflictException("Email não cadastrado" + matricula);
+            throw new ConflictException("Matricula não cadastrada" + matricula);
         }
     }
 
