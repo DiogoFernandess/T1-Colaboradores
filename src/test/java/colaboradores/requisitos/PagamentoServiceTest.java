@@ -346,7 +346,7 @@ class PagamentoServiceTest {
         when(comissaoRepository.sumTotalComissoes()).thenReturn(null);
         when(producaoRepository.sumTotalProducao()).thenReturn(null);
 
-        FolhaResumoDto resumo = assertDoesNotThrow(() -> pagamentoService.folhaResumo());
+        FolhaResumoDto resumo = pagamentoService.folhaResumo();
 
         assertThat(resumo.getColaboradores()).isZero();
         assertThat(resumo.getColaboradoresPadrao()).isZero();

@@ -104,8 +104,7 @@ public class PagamentoService {
                 .collect(Collectors.toList());
     }
 
-    public FolhaResumoDto folhaResumo(){
-
+    public FolhaResumoDto folhaResumo() {
         FolhaResumoDto resumo = new FolhaResumoDto();
 
         resumo.setColaboradores(colaboradorRepository.count());
@@ -113,11 +112,13 @@ public class PagamentoService {
         resumo.setColaboradoresComissionados(colaboradorRepository.countByTipo(COMISSIONADO));
         resumo.setColaboradoresProducao(colaboradorRepository.countByTipo(PRODUCAO));
 
-        BigDecimal somaSalariosPadrao = colaboradorRepository.sumSalarioByTipo(PADRAO);
-        BigDecimal somaSalariosComissao = colaboradorRepository.sumSalarioByTipo(COMISSIONADO)
-                        .add(comissaoRepository.sumTotalComissoes());
-        BigDecimal somaSalariosProducao = colaboradorRepository.sumSalarioByTipo(PRODUCAO)
-                        .add(producaoRepository.sumTotalProducao());
+        BigDecimal somaSalariosPadrao = valorOuZero(colaboradorRepository.sumSalarioByTipo(PADRAO));
+
+        BigDecimal somaSalariosComissao = valorOuZero(colaboradorRepository.sumSalarioByTipo(COMISSIONADO))
+                .add(valorOuZero(comissaoRepository.sumTotalComissoes()));
+
+        BigDecimal somaSalariosProducao = valorOuZero(colaboradorRepository.sumSalarioByTipo(PRODUCAO))
+                .add(valorOuZero(producaoRepository.sumTotalProducao()));
 
         resumo.setTotalPagamentoPadrao(somaSalariosPadrao);
         resumo.setTotalPagamentoComissao(somaSalariosComissao);
@@ -130,6 +131,10 @@ public class PagamentoService {
         resumo.setPagamentoTotal(totalGeralColaboradores);
 
         return resumo;
+    }
+
+    private BigDecimal valorOuZero(BigDecimal valor) {
+        return Objects.requireNonNullElse(valor, BigDecimal.ZERO);
     }
 
     public ColaboradorPagamentoDto getFolhaByMatricula(String matricula){
