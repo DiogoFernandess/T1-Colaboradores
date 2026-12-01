@@ -18,7 +18,8 @@ public interface ColaboradorRepository extends JpaRepository<Colaborador, String
 
     boolean existsByMatricula(String matricula);
 
-    TipoColaborador findTipoColaboradorByMatricula(String matricula);
+    @Query("SELECT c.tipo FROM Colaborador c WHERE c.matricula = :matricula")
+    TipoColaborador findTipoColaboradorByMatricula(@Param("matricula") String matricula);
 
     int countByTipo(TipoColaborador tipo);
 
